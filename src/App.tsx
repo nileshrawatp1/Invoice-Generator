@@ -5,6 +5,7 @@ import { DEFAULT_FORM_VALS } from './constants/formDefaults';
 import './App.css';
 import InvoiceReceipt from './components/RecieptPdf';
 import { zodResolver } from "@hookform/resolvers/zod";
+import { SignatureModal } from './components/SignatureModal';
 
 function App() {
     const customerData = useForm<CustomerFormData>({
@@ -23,6 +24,7 @@ function App() {
                 <h2>Invoice & Receipt Builder</h2>
                 <CostomerForm appendItem={append} />
                 <InvoiceReceipt fields={fields} removeItem={remove} />
+                <SignatureModal />
             </div>
         </FormProvider>
     )

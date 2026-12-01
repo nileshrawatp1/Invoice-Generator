@@ -21,7 +21,11 @@ export const formSchema = z.object({
         itemName: z.string(),
         itemQuantity: z.number(),
         itemPrice: z.number(),
-    }))
+    })),
+    addStamp: z.boolean(),
+    addSignature: z.boolean(),
+    openSignature: z.boolean(),
+    usersSignature: z.string().nullable(),
 })
 
 export type CustomerFormData = z.infer<typeof formSchema>;

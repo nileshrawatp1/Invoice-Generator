@@ -1,4 +1,5 @@
 import { useFormContext, type Path } from "react-hook-form";
+import type { ChangeEvent } from "react";
 import type { CustomerFormData } from "../constants/FormTypes";
 
 interface FormInputProps {
@@ -10,6 +11,7 @@ interface FormInputProps {
     symbolClassName?: string,
     symbol?: string,
     placeholder?: string,
+    onChange?: (event: ChangeEvent<HTMLInputElement>) => void,
 }
 
 export default function FormInput({
@@ -21,9 +23,14 @@ export default function FormInput({
     symbolClassName,
     symbol,
     placeholder,
+    onChange,
 }: FormInputProps) {
     const { register, getFieldState, formState } = useFormContext<CustomerFormData>();
     const fieldError = getFieldState(fieldName, formState).error;
+    const registration = register(
+        fieldName,
+        inputType === 'number' ? { valueAsNumber: true } : undefined
+    );
 
     return (
         <div className={className}>
@@ -32,10 +39,11 @@ export default function FormInput({
                 <input
                     id={fieldName}
                     type={inputType}
-                    {...register(
-                        fieldName,
-                        inputType === 'number' ? { valueAsNumber: true } : undefined
-                    )}
+                    {...registration}
+                    onChange={(event) => {
+                        void registration.onChange(event);
+                        onChange?.(event);
+                    }}
                     placeholder={placeholder}
                 />
                 <span className={symbolClassName ? symbolClassName : undefined}>{symbol}</span>

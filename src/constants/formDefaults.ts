@@ -14,6 +14,10 @@ export const DEFAULT_FORM_VALS = {
     itemQuantity: undefined,
     itemPrice: undefined,
     addedItems: [],
+    addStamp: false,
+    addSignature: false,
+    openSignature: false,
+    usersSignature: null,
 }
 
 export const monthNames = [

@@ -4,6 +4,7 @@ import FormInput from "./FormInput";
 import { AddItems } from "./AddItems";
 import { submitAddItem } from "../constants/functions"
 import { useEffect } from "react";
+import { Signature } from "./Signature";
 
 type CustomerFormProps = {
     appendItem: UseFieldArrayAppend<CustomerFormData, "addedItems">
@@ -93,6 +94,7 @@ export function CostomerForm({ appendItem }: CustomerFormProps) {
                 </div>
             </div>
             <AddItems />
+            <Signature />
         </form>
     )
 }
