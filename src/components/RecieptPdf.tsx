@@ -150,9 +150,52 @@ const InvoiceReceipt = ({ fields, removeItem }: InvoiceReceiptProps) => {
                         2. INTEREST @ 24% WILL BE CHARGED IF THE PAYMENT IS NOT MADE WITHIN
                         THE STIPULATED TIME.
                     </div>
-                    <div className="signature-section">
-                        <span>For, {formVals.companyName?.toUpperCase() || 'DEEP NUTRITION'}</span>
-                        Authorized Signatory
+                    <div className="signature-section" data-purpose="signatory-container">
+                        <div className="previewForCompany">
+                            For, {formVals.companyName?.toUpperCase() || 'DEEP NUTRITION'}
+                        </div>
+                        <div className="stampSignArea"></div>
+                        <div className="authSign">
+                            Authorized Signatory
+                        </div>
+                    </div>
+
+
+
+                    <div
+                        className="signatory-container"
+                        data-purpose="signatory-container"
+                    >
+                        <div className="signatory-company" id="previewForCompany">
+                            For, {formVals.companyName?.toUpperCase() || 'DEEP NUTRITION'}
+                        </div>
+
+                        <div className="signatory-media-area">
+                            {formVals.addStamp && (
+                                <div className="official-stamp" id="previewStamp">
+                                    <span className="stamp-company">{formVals.companyName}</span>
+                                    <span className="stamp-stars">★ ★ ★</span>
+                                    <span className="stamp-verified">VERIFIED</span>
+                                    {/* <span className="stamp-location">DELHI-110006</span> */}
+                                </div>
+                            )}
+
+                            {formVals.usersSignature && formVals.addSignature && (
+                                <div
+                                    className="signatory-signature-wrapper"
+                                    id="previewSignatureWrapper"
+                                >
+                                    <img
+                                        src={formVals.usersSignature}
+                                        alt="Authorized Signature"
+                                        className="signatory-signature-img"
+                                        id="previewSignatureImg"
+                                    />
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="signatory-line">Authorized Signatory</div>
                     </div>
 
                 </div>

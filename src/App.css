@@ -32,6 +32,12 @@
             flex-direction: column;
             flex: 3 1 0;
 
+            &.signature {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
             &.percent {
                 flex: 1 1 0;
 
@@ -65,6 +71,24 @@
                     }
                 }
             }
+        }
+    }
+
+    .openSignatureModalBtn {
+        font-size: 0.75rem;
+        line-height: 1rem;
+        background-color: #f1f5f9;
+        color: #334155;
+        font-weight: 600;
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.25rem;
+        border: 1px solid #cbd5e1;
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+            background-color: #e2e8f0;
         }
     }
 
@@ -126,6 +150,53 @@ input {
     }
 }
 
+.form-section .row.signature {
+    align-items: center;
+}
+
+.form-section .row.signature>.signature-option {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.form-section .row.signature .signature-option label {
+    margin: 0;
+    cursor: pointer;
+    color: #334155;
+    font-weight: 600;
+}
+
+.form-section .row.signature .signature-option input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    appearance: none;
+    border-radius: 0.25rem;
+    border: 1px solid #d1d5db;
+    background-color: #fff;
+    color: #0284c7;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    cursor: pointer;
+
+    &:checked {
+        background-color: #0284c7;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m3 8 3 3 7-7'/%3E%3C/svg%3E");
+    }
+
+    &:focus {
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 3px rgb(14 165 233 / 0.5);
+    }
+}
+
+.form-section .row.signature>.openSignatureModalBtn {
+    margin-left: auto;
+}
+
 button[type="submit"] {
     position: relative;
     background-color: #27ae60;
@@ -173,5 +244,14 @@ button[type="submit"] {
 
     .invoice-date {
         width: 94%;
+    }
+
+    .form-section .row.signature {
+        flex-direction: row;
+    }
+
+    .form-section .row.signature>.signature-option {
+        flex: 0 0 auto !important;
+        width: auto;
     }
 }
